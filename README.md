@@ -18,7 +18,7 @@ Also see https://learn.microsoft.com/en-us/windows/wsl/install if you need addti
 Launch Ubuntu & run:
 ```
 sudo apt update
-sudo apt -y install mingw-w64 make openjdk-17-jdk zip
+sudo apt -y install mingw-w64 make nasm openjdk-17-jdk zip
 ```
 You can also watch a setup video on https://tradecraftgarden.org/wslsetup.html
 
@@ -67,4 +67,4 @@ cpl link ./3.simple_loader_pico/loader.spec ./Demo/test.x64.dll simple_loader_3.
 
 # Related Work/Credit
 
-The loaders in this repository are all inspired or based on loaders from the [Tradecraft Garden](https://tradecraftgarden.org/tradecraft.html). Full credit to them goes to Raphael Mudge.
+The loaders in this repository are all inspired or based on loaders from the [Tradecraft Garden](https://tradecraftgarden.org/tradecraft.html). Full credit to them goes to Raphael Mudge.  Stack spoofing code adapted from [NtDallas](https://github.com/NtDallas/Draugr).
