@@ -46,24 +46,42 @@ From this repository root run `make` to build all the tooling required for the C
 
 ## Crystal Palace Materials
 
+To build the course materials, from the root repository run (WSL):
+```
+make
+```  
 The layout of the example Crystal Palace loaders and instructions on how to build them is shown below:
-- `1.simple_loader`: to link with Crystal Palace run (from root dir):  
+- `1.simple_loader`: to link with Crystal Palace run (from root dir + WSL):  
 ```
-cpl link ./1.simple_loader/loader.spec ./Demo/test.x64.dll simple_loader_1.bin
+cpl link 1.simple_loader/loader.spec demo/test.x64.dll simple_loader.bin
 ```
-- `2.simple_masking`: to link with Crystal Palace run (from root dir):  
+- `2.simple_masking`: to link with Crystal Palace run (from root dir + WSL):  
 ```
-cpl link ./2.simple_masking/loader.spec ./Demo/test.x64.dll simple_loader_2.bin
+cpl link 2.simple_masking/loader.spec demo/test.x64.dll simple_masking.bin
 ```
-- `3.simple_loader_pico`: to link with Crystal Palace run (from root dir):  
+- `3.simple_loader_pico`: to link with Crystal Palace run (from root dir + WSL):  
 ```
-cpl link ./3.simple_loader_pico/loader.spec ./Demo/test.x64.dll simple_loader_3.bin
+cpl link 3.simple_loader_pico/loader.spec demo/test.x64.dll simple_loader_pico.bin
 ```
-- `4.coff_merging`: to link with Crystal Palace run (from root dir):  
-- `5.simple_iat_loader`: to link with Crystal Palace run (from root dir):  
-- `6.merging_tradecraft`: to link with Crystal Palace run (from root dir):  
-- demo: A basic Windows DLL that displays a message box when loaded and allocates some memory.
-- tradecraft: Contains tradecraft as 'relinkable COFFs' which can 'weaved' into our capability (i.e. loader)
+- `4.coff_merging`: to link with Crystal Palace run (from root dir + WSL):  
+```
+cpl link 4.coff_merging/loader.spec demo/test.x64.dll coff_merging.bin %username=<yourusername>
+```
+- `5.simple_iat_loader`: to link with Crystal Palace run (from root dir + WSL):  
+```
+cpl link 5.iat_hooking/loader.spec demo/test.x64.dll iat_hooking.bin
+```
+- `6.merging_tradecraft`: to link with Crystal Palace run (from root dir + WSL):  
+```
+cpl link 6.merging_tradecraft/loader.spec demo/test.x64.dll merging_tradecraft.dll
+```
+Once you have built the pic payloads above you can run them via:
+```
+./demo/run.x64.exe simple_loader.bin
+```  
+This repository also contains some additional utility code:
+- demo: A basic Windows DLL that allocates some memory and displays a message box when loaded.
+- tradecraft: Contains tradecraft as 'relinkable COFFs' which can 'weaved' into our capability (i.e. loader).
 
 # Related Work/Credit
 

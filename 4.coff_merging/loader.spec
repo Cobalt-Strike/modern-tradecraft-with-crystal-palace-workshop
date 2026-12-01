@@ -4,7 +4,7 @@
 
 x64:
 	load "bin/loader.x64.o"
-		make pic +gofirst
+		make pic +gofirst +optimize
 
         load "bin/services.x64.o"
             merge
@@ -18,4 +18,5 @@ x64:
 		push $DLL
 			link "my_data"
 
+	disassemble "coff_merging_out.txt"
 	export

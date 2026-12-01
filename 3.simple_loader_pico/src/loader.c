@@ -70,7 +70,7 @@ void RunViaFreeCOFF(IMPORTFUNCS * funcs, char * dllEntry, char *dllBase) {
 	PicoLoad(funcs, g_pico, dstCode, dstData);
 
 	/* execute our pico */
-		// NOTE: __text_begin() returns the start address (position 0) of our loader
+	// NOTE: __text_begin() returns the start address (position 0) of our loader
 	((PICOMAIN_FUNC_3)PicoEntryPoint(g_pico, dstCode)) (__text_begin(), dllEntry, dllBase);
 }
 

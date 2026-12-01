@@ -60,11 +60,15 @@ void go() {
 	DLLDATA      data;
 	IMPORTFUNCS  funcs;
 
+	/* loader entry point */
+	dprintf("[+] Loader entry point!\n");
+
 	/* parse our DLL! */
 	ParseDLL(g_dll, &data);
 
 	/* allocate memory for it! */
 	dst = KERNEL32$VirtualAlloc( NULL, SizeOfDLL(&data), MEM_RESERVE|MEM_COMMIT, PAGE_EXECUTE_READWRITE );
+	dprintf("[+] Allocated memory at: 0x%p !\n", dst);
 
 	/* load the damned thing */
 	LoadDLL(&data, g_dll, dst);
@@ -77,6 +81,7 @@ void go() {
 	ProcessImports(&funcs, &data, dst);
 
 	/* pass execution to our DLL */
+	dprintf("[+] Calling DLL entry point!\n");
 	EntryPoint(&data, dst)((HINSTANCE)dst, DLL_PROCESS_ATTACH, NULL);
 	/* if you want to run with Beacon */
 	//EntryPoint(&data, dst)((HINSTANCE) (char*)go, 0x4, NULL);

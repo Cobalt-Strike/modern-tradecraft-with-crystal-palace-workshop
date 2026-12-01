@@ -34,15 +34,6 @@ WINBASEAPI LPVOID WINAPI KERNEL32$VirtualAlloc (LPVOID lpAddress, SIZE_T dwSize,
 WINBASEAPI DECLSPEC_NORETURN VOID WINAPI KERNEL32$ExitThread (DWORD dwExitCode);
 
 /*
- * This is our opt-in Dynamic Function Resolution resolver. It turns MODULE$Function into pointers.
- * See dfr "resolve" "ror13" in loader.spec
- */
-//FARPROC resolve(DWORD modHash, DWORD funcHash) {
-//	HANDLE hModule = findModuleByHash(modHash);
-//	return findFunctionByHash(hModule, funcHash);
-//}
-
-/*
  * This is our opt-in function to help fix ptrs in x86 PIC. See fixptrs _caller" in loader.spec
  */
 #ifdef WIN_X86
