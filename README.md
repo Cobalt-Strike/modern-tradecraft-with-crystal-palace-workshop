@@ -29,7 +29,7 @@ You can also watch a setup video on https://tradecraftgarden.org/wslsetup.html
 tar -xf cpdist-latest.tgz
 ```
 3. `cd` into the extracted `crystalpalace` directory.
-4. Run `install.sh`
+4. Run `install`
 5. Run the `cpl` command and confirm that the help is shown
 
 ### 4. Build the example loaders

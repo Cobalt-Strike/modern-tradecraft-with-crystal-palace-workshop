@@ -12,4 +12,5 @@ x64:
 		push $DLL
 			link "my_data"
 
+	disassemble "simple_loader_out.txt"
 	export
