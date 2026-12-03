@@ -73,7 +73,7 @@ cpl link 5.iat_hooking/loader.spec demo/test.x64.dll iat_hooking.bin
 ```
 - `6.merging_tradecraft`: to link with Crystal Palace run (from root dir + WSL):  
 ```
-cpl link 6.merging_tradecraft/loader.spec demo/test.x64.dll merging_tradecraft.dll
+cpl link 6.merging_tradecraft/loader.spec demo/test.x64.dll merging_tradecraft.bin
 ```
 Once you have built the pic payloads above you can run them via:
 ```
