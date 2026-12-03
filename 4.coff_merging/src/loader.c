@@ -56,7 +56,7 @@ void go() {
         /* our guardrail check */
 	if (!guardrail_check()){
 		/* If our guardrails failed exit */
-                KERNEL32$ExitThread(0);
+        KERNEL32$ExitThread(0);
 	}
 
 	/* parse our DLL! */
